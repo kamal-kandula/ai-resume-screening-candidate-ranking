@@ -1,0 +1,11 @@
+[
+  {
+    "candidate_id": "cand-001",
+    "skills": [
+      "Python",
+      "SQL",
+      "Spark"
+    ],
+    "experience_years": 4
+  }
+]
