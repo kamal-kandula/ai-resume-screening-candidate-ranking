@@ -20,3 +20,22 @@ def test_analyze_uses_role_requirements_and_explains_match():
 def test_invalid_candidates_return_422():
     response = client.post("/analyze", json={"records":[{"candidate_id":"c1","resume_text":123}]})
     assert response.status_code == 422
+
+
+def test_lexical_mode_is_explicit():
+    response = client.post("/analyze", json={
+        "records": [{"candidate_id": "c1", "resume_text": "Python SQL"}],
+        "required_skills": ["Python", "SQL"],
+        "mode": "lexical",
+    })
+    assert response.status_code == 200
+    assert response.json()["mode"] == "lexical"
+    assert response.json()["result"][0]["match_score"] == 1.0
+
+
+def test_unknown_mode_is_rejected():
+    response = client.post("/analyze", json={
+        "records": [{"candidate_id": "c1", "resume_text": "Python"}],
+        "mode": "magic",
+    })
+    assert response.status_code == 422
